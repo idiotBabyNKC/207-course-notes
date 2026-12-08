@@ -1,4 +1,5 @@
 @startuml
+!pragma layout smetana
 skinparam dpi 150
 skinparam classAttributeIconSize 0
 hide empty members
@@ -22,8 +23,19 @@ interface Chargeable {
   + charge() : void
 }
 
-' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
-'       (with their fields and methods), then add the arrows between all four
-'       types.
+abstract class Vehicle {
+  # make : String
+  {abstract} + maxSpeed() : int
+}
+
+class Car extends Vehicle {
+  + maxSpeed() : int
+}
+
+class ElectricCar extends Car implements Chargeable {
+  - batteryLevel : int
+  + maxSpeed() : int
+  + charge() : void
+}
 
 @enduml
