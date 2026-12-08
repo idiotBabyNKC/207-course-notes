@@ -20,12 +20,12 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top.)
 
 interface Chargeable {
-  charge() : void
+  + charge() : void
 }
 
 abstract class Vehicle {
   # make : String
-  + {abstract} + maxSpeed() : int
+  + {abstract} maxSpeed() : int
 }
 
 class Car {
