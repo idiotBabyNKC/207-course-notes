@@ -1,5 +1,5 @@
 @startuml
-!pragma layout smetana
+' !pragma layout smetana
 skinparam dpi 150
 skinparam classAttributeIconSize 0
 hide empty members
@@ -34,26 +34,27 @@ interface Borrowable {
   + placeHold(member : Member) : void
 }
 
-class Book extends Item implements Borrowable {
+class Book {
   + getLoanPeriodDays() : int
   + borrow(member : Member) : void
   + placeHold(member : Member) : void
 }
 
-class DVD extends Item implements Borrowable {
+class DVD {
   + getLoanPeriodDays() : int
   + borrow(member : Member) : void
   + placeHold(member : Member) : void
 }
 
-class ReferenceItem extends Item
+class ReferenceItem {
+}
 
 abstract class User {
   - name : String
   {abstract} + login() : boolean
 }
 
-class Member extends User {
+class Member {
   - memberNumber : String
   - lateFee : double
   + login() : boolean
@@ -61,7 +62,7 @@ class Member extends User {
   + placeHold(item : Borrowable) : Hold
 }
 
-class Librarian extends User {
+class Librarian {
   + login() : boolean
   + addItem(item : Item) : void
   + waiveLateFee(member : Member) : void
@@ -73,6 +74,13 @@ class Hold {
   - item : Borrowable
 }
 
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+Borrowable <|.. Book
+Borrowable <|.. DVD
+User <|-- Member
+User <|-- Librarian
 Member "1" -- "0..*" Hold : places >
 Hold "0..*" -- "1" Borrowable : for >
 Librarian ..> Item : adds >
